@@ -1272,6 +1272,17 @@
     window.__tyveNsInstall = ns;
     try { selectBusinessType('ecommerce'); } catch (e) {}
     try { selectPlan(nsPlano); showPlanConfirmed(nsPlano, true); } catch (e) {}
+    // (27/11/2026) textos do cadastro Nuvemshop: teste gratis conta a partir de amanha; demais cadastros nao mudam
+    try {
+      const setT = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+      setT('.hero .hero-badge', '⚡ Teste grátis de 5 dias úteis');
+      const pills = document.querySelectorAll('.hero .step-pill');
+      if (pills[1]) pills[1].innerHTML = '<span class="step-num">2</span>Conecte o WhatsApp (guia por e-mail)';
+      if (pills[2]) pills[2].innerHTML = '<span class="step-num">3</span>Revisamos a 1ª versão com você';
+      setT('.hero > p:not([style])', 'Preencha o formulário abaixo. Com essas informações a Tyve configura o seu agente; você conecta o WhatsApp pelo guia que chega por e-mail e a equipe revisa a primeira versão com você. Os 5 dias úteis do teste contam a partir de amanhã.');
+      setT('#submitCard > p', 'Ao enviar, seu teste grátis de 5 dias úteis começa (conta a partir de amanhã). A 1ª cobrança só vence depois do teste; se não quiser continuar, é só avisar antes do vencimento.');
+      setT('#successScreen > p', 'Recebemos suas informações. Em instantes chegam por e-mail a confirmação do teste grátis e o guia para conectar o WhatsApp. Se não chegar em até 1 hora, fale com a gente no WhatsApp (16) 99424-7541.');
+    } catch (e) {}
     const r = document.querySelector('input[name="plataforma"][value="nuvemshop"]');
     if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); const it = r.closest('.radio-item'); if (it) it.classList.add('selected'); }
     const lu = document.getElementById('loja-url-wrap'); if (lu) lu.style.display = 'none';
