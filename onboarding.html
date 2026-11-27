@@ -1266,8 +1266,12 @@
   setTimeout(function prefillFromNuvemshopInstall() {
     const ns = (new URLSearchParams(window.location.search).get('ns_install') || '').toLowerCase().replace(/[^0-9a-f]/g, '');
     if (ns.length !== 32) return;
+    // (27/11/2026) plano escolhido em /nuvemshop (teste gratis de 5 dias uteis); sem plano, volta para a escolha
+    const nsPlano = (new URLSearchParams(window.location.search).get('plano') || '').toLowerCase();
+    if (['atende', 'cresce', 'escala'].indexOf(nsPlano) === -1) { window.location.replace('/nuvemshop?ns_install=' + ns); return; }
     window.__tyveNsInstall = ns;
     try { selectBusinessType('ecommerce'); } catch (e) {}
+    try { selectPlan(nsPlano); showPlanConfirmed(nsPlano, true); } catch (e) {}
     const r = document.querySelector('input[name="plataforma"][value="nuvemshop"]');
     if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); const it = r.closest('.radio-item'); if (it) it.classList.add('selected'); }
     const lu = document.getElementById('loja-url-wrap'); if (lu) lu.style.display = 'none';
@@ -1277,7 +1281,7 @@
       b.id = 'nsInstallBanner';
       b.setAttribute('role', 'status');
       b.style.cssText = 'background:#ecfdf5;border:1px solid #10b981;color:#065f46;border-radius:10px;padding:12px 16px;margin:0 0 16px;font-size:14px;line-height:1.5';
-      b.textContent = 'Sua loja Nuvemshop já está conectada à Tyve. Complete o cadastro abaixo para ativarmos o atendimento no seu WhatsApp.';
+      b.textContent = 'Sua loja Nuvemshop já está conectada à Tyve. Complete o cadastro abaixo para começar seu teste grátis de 5 dias úteis. A 1ª cobrança (Asaas) só vence depois do teste e você recebe o boleto/Pix por e-mail; se não quiser continuar, é só avisar antes do vencimento.';
       form.parentNode.insertBefore(b, form);
     }
   }, 0); // depois dos listeners de change (revisao 07/10)
