@@ -1699,19 +1699,16 @@ function renderDash(d) {
       let _h = '<div class="cstats"><div class="cstat"><div class="cstat-num">' + fmt(_usedPlan) + '<span class="cstat-of"> de ' + fmt(_pl) + '</span></div>'
         + '<div class="cbar"><div class="cbar-fill" style="width:' + _pct + '%;background:' + _bar + '"></div></div>'
         + '<div class="cstat-lbl">Plano do mês · usados</div></div>';
-      const _ptot = _num(LIMITS.pack_total), _tot = Math.max(_bal, _ptot || 0); // (01/10) total dos pacotes que formam o saldo atual: "797 de 1.000"
-      // (12/10) pacote mostrado como CONSUMO, igual a barra do plano ("362 de 2.000 usados"), com o saldo por extenso embaixo.
-      // Antes mostrava o saldo ("1.638 de 2.000") ao lado do plano usado ("1.200 de 1.200") e o cliente lia como usado.
+      // (05/12) pacote mostrado como SALDO DISPONIVEL ("549 disponiveis"), barra = quanto do saldo do inicio do mes ja foi usado neste mes.
+      // Antes mostrava "203 de 4.000" (soma de todos os pacotes desde o primeiro) e parecia que o cliente tinha 4.000 de pacote.
       const _mes = (function () { try { return new Date().toLocaleString('pt-BR', { month: 'long', timeZone: 'America/Sao_Paulo' }); } catch (e) { return 'este mês'; } })();
-      const _usedAll = _ptot > 0 ? Math.max(0, _tot - _left) : null; // usado de todos os pacotes (inclui meses anteriores)
-      const _upM = Math.max(0, _u - _usedPlan - _exc); // usado do pacote neste mes (o que passa do saldo aparece como 'acima')
+      const _upM = _num(LIMITS.pack_used) ?? Math.max(0, _u - _usedPlan - _exc); // usado do pacote neste mes; (05/12) numero do servidor quando existir, para bater com 'disponiveis'
       if (_bal > 0) {
-        const _upct = _usedAll == null ? 0 : (_usedAll >= _tot ? 100 : (_usedAll <= 0 ? 0 : Math.max(1, Math.min(99, Math.floor(_usedAll / _tot * 100)))));
-        const _top = _usedAll != null ? fmt(_usedAll) + '<span class="cstat-of"> de ' + fmt(_tot) + '</span>' : fmt(_left) + '<span class="cstat-of"> restantes</span>';
-        const _sub = _left > 0 ? ('Restam ' + fmt(_left) + (_upM > 0 ? ' · ' + fmt(_upM) + ' usados em ' + _mes : (_usedAll > 0 ? ' · usados em meses anteriores' : ''))) : '<span style="color:#d93025">Pacotes esgotados</span>';
-        _h += '<div class="cstat' + (_act ? '' : ' cstat-idle') + '"><div class="cstat-num">' + _top + '</div>'
-          + (_usedAll != null ? '<div class="cbar" style="width:120px"><div class="cbar-fill" style="width:' + _upct + '%;background:' + (_left > 0 ? '#5b6fd6' : '#d93025') + '"></div></div>' : '')
-          + '<div class="cstat-lbl">Pacotes extras' + (_usedAll != null ? ' · usados' : '') + '</div>'
+        const _upct = _upM >= _bal ? 100 : (_upM <= 0 ? 0 : Math.max(1, Math.min(99, Math.floor(_upM / _bal * 100))));
+        const _sub = _left > 0 ? (_upM > 0 ? fmt(_upM) + ' usados em ' + _mes : 'Nenhum usado em ' + _mes) : '<span style="color:#d93025">Pacotes esgotados</span>';
+        _h += '<div class="cstat' + (_act ? '' : ' cstat-idle') + '"><div class="cstat-num">' + fmt(_left) + '<span class="cstat-of"> disponíveis</span></div>'
+          + '<div class="cbar" style="width:120px"><div class="cbar-fill" style="width:' + _upct + '%;background:' + (_left > 0 ? '#5b6fd6' : '#d93025') + '"></div></div>'
+          + '<div class="cstat-lbl">Contatos extras de pacote</div>'
           + '<div class="cstat-lbl">' + _sub + '</div></div>';
       }
       if (_exc > 0) _h += '<div class="cstat"><div class="cstat-num" style="color:#d93025">' + fmt(_exc) + '</div><div class="cstat-lbl">Acima do ' + (_bal > 0 ? 'plano e do saldo' : 'plano') + '</div></div>';
