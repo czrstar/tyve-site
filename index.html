@@ -194,6 +194,8 @@ header.top{background:var(--orange);position:sticky;top:0;z-index:50}
 .whatsapp-float.visible{opacity:1;transform:scale(1);pointer-events:auto}
 .whatsapp-float svg{width:28px;height:28px;fill:#fff}
 @media (max-width:700px){footer nav a{display:inline-block;padding:10px 6px}.faq-tg,#add-more{display:inline-block;padding:12px 0}}
+/* área de toque no celular (09/12/2026): a regra de .faq-tg mais abaixo zerava o padding; margem negativa compensa, sem mudar o visual */
+@media (max-width:700px){#faq-tg{display:inline-block;padding:12px 0;margin:-12px 0}}
 /* ajustes da Ana (09/12/2026): selo da calculadora sem contorno; botões do CTA cabendo no celular */
 .calc .tag{display:inline-block;border:0;padding:0;letter-spacing:1.5px;font-size:14px}
 @media (max-width:520px){.cta{padding:56px 18px}.cta .bts .pill-btn{font-size:15px;padding:0 18px;max-width:100%;white-space:nowrap}}
