@@ -35,6 +35,11 @@
       "source": "/agenda",
       "destination": "https://calendar.app.google/pQMruvjEWyYwHQ497",
       "permanent": false
+    },
+    {
+      "source": "/novo",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [
