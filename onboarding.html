@@ -810,6 +810,16 @@
           <label class="q-label">Qual plataforma?</label>
           <input type="text" name="plataforma_outra" placeholder="Ex: VTEX, Loja Integrada, Magento, Shopee..." />
         </div>
+        <div class="question" id="checkout-wrap" style="display:none">
+          <label class="q-label">A página de pagamento (checkout) da sua loja é de qual serviço?</label>
+          <p class="q-hint">Algumas lojas Shopify usam o checkout de outra empresa, como a Yampi. Isso muda como o agente confere pagamento e pedido.</p>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="checkout_provider" value="shopify" /><div class="radio-box"></div><span class="radio-label">Da própria Shopify</span></label>
+            <label class="radio-item"><input type="radio" name="checkout_provider" value="yampi" /><div class="radio-box"></div><span class="radio-label">Yampi</span></label>
+            <label class="radio-item"><input type="radio" name="checkout_provider" value="outro" /><div class="radio-box"></div><span class="radio-label">Outro</span></label>
+            <label class="radio-item"><input type="radio" name="checkout_provider" value="nao_sei" /><div class="radio-box"></div><span class="radio-label">Não sei</span></label>
+          </div>
+        </div>
         <div class="question" id="loja-url-wrap" style="display:none">
           <label class="q-label">Endereço da sua loja online</label>
           <p class="q-hint">É por ele que montamos o link para conectar a sua loja ao agente (você recebe por e-mail). Pode ser o domínio próprio ou o endereço da Nuvemshop.</p>
@@ -1455,6 +1465,8 @@
       if (w) w.style.display = e.target.value === 'outra' ? 'block' : 'none';
       const lu = document.getElementById('loja-url-wrap');
       if (lu) lu.style.display = e.target.value === 'nuvemshop' ? 'block' : 'none';
+      const ck = document.getElementById('checkout-wrap');
+      if (ck) ck.style.display = e.target.value === 'shopify' ? 'block' : 'none';
     }
   });
 
@@ -1752,6 +1764,7 @@
         // e-commerce-only
         plataforma:            fields.plataforma || '',
         plataforma_outra:      fields.plataforma_outra || '',
+        checkout_provider:     fields.plataforma === 'shopify' ? (fields.checkout_provider || '') : '',
         nicho_categorias:      fields.nicho_categorias || '',
         catalogo_url:          fields.catalogo_url || '',
         order_id_method:       orderIdMethod.join(', '),
