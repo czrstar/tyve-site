@@ -646,7 +646,7 @@ var T = {
     ,faq_a8b:"A conexão é feita numa janela oficial da Meta e leva uns 2 minutos, mas ela pede três coisas que vale deixar prontas: <b>(1)</b> um <b>Gerenciador de Negócios da Meta</b> (business.facebook.com) em nome da sua empresa, com você como administrador; <b>(2)</b> login numa <b>conta pessoal do Facebook</b> já existente, que seja admin desse Gerenciador; <b>(3)</b> uma página comercial no Facebook e um site com nome, CNPJ e endereço da empresa. A <b>verificação da empresa</b> (com CNPJ) não é obrigatória para ativar, mas sem ela a Meta limita o número a 250 conversas iniciadas por dia e não libera o selo. A gente te orienta em cada passo antes de você conectar."
     ,roi_label:"Calculadora de venda recuperada"
     ,roi_h2:"Quanto sua loja recupera<br>com a Tyve?"
-    ,roi_sub:"Uma estimativa de quanto o pós-venda automático mantém em vendas na sua loja."
+    ,roi_sub:"Uma estimativa de quanto o atendimento automático mantém em vendas na sua loja."
     ,roi_input_label:"Pedidos por mês"
     ,roi_ticket_label:"Ticket médio (R$)"
     ,roi_hint1:"50"
@@ -781,18 +781,18 @@ var T = {
     ,faq_a8b:"The connection happens in an official Meta window and takes about 2 minutes, but it asks for three things worth having ready: <b>(1)</b> a <b>Meta Business Manager</b> (business.facebook.com) in your company's name, with you as admin; <b>(2)</b> login with an existing <b>personal Facebook account</b> that is an admin of that Business Manager; <b>(3)</b> a Facebook business page and a website showing the company name, tax ID and address. <b>Business verification</b> is not required to activate, but without it Meta caps the number at 250 business-initiated conversations per day and won't grant the badge. We guide you through each step before you connect."
     ,roi_label:"Recovered-sales calculator"
     ,roi_h2:"How much your store recovers<br>with Tyve?"
-    ,roi_sub:"An estimate of how much automatic post-sale keeps in sales at your store."
+    ,roi_sub:"An estimate of how much automatic support keeps in sales at your store."
     ,roi_input_label:"Orders per month"
-    ,roi_ticket_label:"Average ticket (R$)"
+    ,roi_ticket_label:"Average ticket ($)"
     ,roi_hint1:"50"
     ,roi_hint2:"Average store: ~300"
     ,roi_hint3:"2,000"
     ,roi_c1_label:"\"Where is my order?\" per month"
     ,roi_c1_detail:"~40% of orders generate a contact; the agent answers instantly, with real tracking"
     ,roi_c2_label:"Team hours per month"
-    ,roi_c2_detail:"~7 min per contact; at R$ 20/h it becomes the cost below"
+    ,roi_c2_detail:"~7 min per contact; at $20/h it becomes the cost below"
     ,roi_c3_label:"Cost + saved sales per month"
-    ,roi_c3_detail:"hours × R$ 20 + ~3% of orders × ticket (estimate)"
+    ,roi_c3_detail:"hours × $20 + ~3% of orders × ticket (estimate)"
     ,roi_footnote:"Illustrative estimate. Each store varies by volume, niche and ticket."
     ,roi_unit_days:" days"
     ,roi_bonus_pre:"That is "
@@ -1027,9 +1027,10 @@ function calcROI(){
   var contatos = Math.round(ped*0.4), horas = contatos*7/60, custo = horas*20, salvas = Math.round(ped*0.03)*tk;
   var total = Math.round(custo + salvas);
   var plano = contatos <= 250 ? 'Atende' : contatos <= 600 ? 'Cresce' : contatos <= 1200 ? 'Escala' : 'Escala Enterprise';
-  var L = T[currentLang], fmt = 'R$' + total.toLocaleString('pt-BR');
-  document.getElementById('roiManual').textContent = contatos.toLocaleString('pt-BR');
-  document.getElementById('roiSaved').textContent = (Math.round(horas*10)/10).toLocaleString('pt-BR') + 'h';
+  var L = T[currentLang], en = currentLang === 'en', loc = en ? 'en-US' : 'pt-BR';
+  var fmt = (en ? '$' : 'R$') + total.toLocaleString(loc);
+  document.getElementById('roiManual').textContent = contatos.toLocaleString(loc);
+  document.getElementById('roiSaved').textContent = (Math.round(horas*10)/10).toLocaleString(loc) + 'h';
   document.getElementById('roiDays').textContent = fmt;
   document.getElementById('roiBonus').innerHTML = L.roi_bonus_pre + '<strong>' + fmt + '</strong>' + L.roi_bonus_post + L.roi_bonus_mid + '<strong>' + plano + '</strong>.';
 }
