@@ -1004,11 +1004,17 @@ document.getElementById('faq-tg').addEventListener('click', function(){
   var f = document.getElementById('faq'); f.classList.toggle('all');
   this.textContent = f.classList.contains('all') ? T[currentLang].faq_less : T[currentLang].faq_more;
 });
-document.getElementById('add-more').addEventListener('click', function(){
+document.getElementById('add-more').addEventListener('click', function(e){
+  e.preventDefault();
   document.getElementById('faq').classList.add('all');
   document.getElementById('faq-tg').textContent = T[currentLang].faq_less;
-  var d = document.querySelectorAll('#faq-list details.more');
-  d.forEach(function(x){ if (/carrinho|cart/i.test(x.textContent.slice(0,80))) x.open = true; });
+  /* abre e leva direto à pergunta do adicional (carrinho no e-commerce; pacotes/Meta em serviços) */
+  var re = SEG === 'serv' ? /pagar para a Meta|pay Meta/i : /carrinho|cart/i, alvo = null;
+  document.querySelectorAll('#faq-list details').forEach(function(x){
+    var q = x.querySelector('summary').textContent;
+    if (!alvo && re.test(q)) { alvo = x; x.open = true; }
+  });
+  (alvo || document.getElementById('faq')).scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 /* Calculadora em modal (mesma conta do site atual) */
