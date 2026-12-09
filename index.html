@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tyve — O pós-venda da sua loja resolvido no WhatsApp</title>
+<title>Tyve | Atendimento que resolve, 24h no seu WhatsApp</title>
 <link rel="canonical" href="https://tyve.com.br/">
-<meta name="description" content="A Tyve responde 'cadê meu pedido?' sozinha, com rastreio real da sua loja (Shopify, Nuvemshop), resolve troca de numeração e gera Pix na conversa. 24h, feito no Brasil.">
-<meta property="og:title" content="Tyve — O pós-venda que resolve para a sua loja">
-<meta property="og:description" content="'Cadê meu pedido?' respondido sozinho, com rastreio real. Troca resolvida no WhatsApp. 24h por dia.">
+<meta name="description" content="Agente de atendimento no WhatsApp que responde 24h com os dados reais da sua loja: pedido, rastreio, troca e dúvida. Integra com Shopify e Nuvemshop. Teste grátis de 5 dias úteis.">
+<meta property="og:title" content="Tyve | Atendimento que resolve, 24h no seu WhatsApp">
+<meta property="og:description" content="Pedido, rastreio, troca e dúvida respondidos na hora, com os dados da sua loja. Teste grátis de 5 dias úteis.">
 <meta property="og:image" content="https://tyve.com.br/og-image-v4.png">
 <meta property="og:url" content="https://tyve.com.br">
 <meta property="og:type" content="website">
@@ -193,6 +193,7 @@ header.top{background:var(--orange);position:sticky;top:0;z-index:50}
 .whatsapp-float{position:fixed;bottom:28px;right:28px;z-index:300;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.25);opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s;pointer-events:none}
 .whatsapp-float.visible{opacity:1;transform:scale(1);pointer-events:auto}
 .whatsapp-float svg{width:28px;height:28px;fill:#fff}
+@media (max-width:700px){footer nav a{display:inline-block;padding:10px 6px}.faq-tg,#add-more{display:inline-block;padding:12px 0}}
 .meta-note{text-align:center;font-size:14px;color:var(--muted2)}
 
 /* DEPOIMENTO */
@@ -420,7 +421,7 @@ footer nav a{color:#D5DBD9;text-decoration:none;cursor:pointer}
 </section>
 
 <!-- PLANOS -->
-<section id="planos" class="planos sec"><span id="segmentos" class="anc"></span><span id="planos-ecommerce" class="anc"></span><span id="planos-servicos" class="anc"></span><span id="addon-carrinho" class="anc"></span>
+<section id="planos" class="planos sec"><span id="segmentos" class="anc"></span><span id="planos-ecommerce" class="anc"></span><span id="planos-servicos" class="anc"></span>
   <div class="wrap">
     <div class="ph">
       <div class="ph-l">
@@ -441,7 +442,7 @@ footer nav a{color:#D5DBD9;text-decoration:none;cursor:pointer}
       <p data-i18n="plans_trust">No ar em 3–7 dias · Sem fidelidade · Teste grátis de 5 dias úteis</p>
     </div>
     <div class="cards" id="cards"></div>
-    <div class="addons">
+    <div class="addons" id="addon-carrinho">
       <span class="lb" data-i18n="add_lb">ADICIONAIS</span>
       <span id="add-list" style="display:contents"></span>
       <a href="#faq" id="add-more" data-i18n="add_more">Ver detalhes</a>
@@ -549,7 +550,7 @@ footer nav a{color:#D5DBD9;text-decoration:none;cursor:pointer}
       <div class="demo-cta" id="demo-cta" style="display:none;">
         <p data-i18n="demo_cta_p">Gostou? É assim no WhatsApp do seu negócio.</p>
         <a href="#planos" class="p1" id="demo-cta-plans" data-i18n="demo_cta_plans">Ver planos</a>
-        <a href="https://wa.me/5516994247541" target="_blank" class="p2" data-i18n="demo_cta_wa">Falar no WhatsApp</a>
+        <a href="https://wa.me/5516994247541" id="demo-wa" target="_blank" rel="noopener" class="p2" data-i18n="demo_cta_wa">Falar no WhatsApp</a>
       </div>
       <div class="demo-in">
         <input id="demo-text" placeholder="Escreva uma mensagem..." data-i18n-placeholder="demo_placeholder" maxlength="300" autocomplete="off">
@@ -691,9 +692,9 @@ var T = {
     ,faq_q12:"O dinheiro do Pix cai na minha conta? <span class=\"faq-icon\">+</span>"
     ,faq_a12:"Sim. No plano Escala, a Tyve gera o Pix do pedido dentro da conversa, usando a conta Asaas da sua loja, e o valor vai direto para ela. A Tyve não fica no meio do pagamento."
     ,faq_q14:"O follow-up automático tem custo? <span class=\"faq-icon\">+</span>"
-    ,faq_a14:"<b>Pela Tyve, zero.</b> O follow-up está incluído no seu plano e a Tyve não cobra nada a mais por ele.<br><br>O que existe é a tarifa da <b>Meta</b>: até 30/09/2026, mensagens dentro da janela de 24 horas depois da última mensagem do seu cliente são gratuitas, e só as enviadas fora dela custam centavos. <b>A partir de 01/10/2026 a Meta passa a cobrar toda mensagem que o seu número envia</b>, inclusive as respostas do agente e o follow-up: cerca de <b>R$ 0,035 por mensagem</b>.<br><br><b>Essa cobrança não passa pela Tyve</b> — vai direto da Meta pra você, no cartão cadastrado na conta de WhatsApp Business da sua loja, a mesma que você conecta na ativação. A Tyve não revende mensagem, não põe margem nisso, e mostra no painel a prévia do que a Meta vai cobrar no mês."
+    ,faq_a14:"<b>Pela Tyve, zero.</b> O follow-up está incluído no seu plano e a Tyve não cobra nada a mais por ele.<br><br>O que existe é a tarifa da <b>Meta</b>: <b>desde 01/10/2026 a Meta cobra toda mensagem que o seu número envia</b>, inclusive as respostas do agente e o follow-up: cerca de <b>R$ 0,035 por mensagem</b>.<br><br><b>Essa cobrança não passa pela Tyve</b> — vai direto da Meta pra você, no cartão cadastrado na conta de WhatsApp Business da sua loja, a mesma que você conecta na ativação. A Tyve não revende mensagem, não põe margem nisso, e mostra no painel a prévia do que a Meta vai cobrar no mês."
     ,faq_q15:"Quanto vou pagar para a Meta por mês? <span class=\"faq-icon\">+</span>"
-    ,faq_a15:"<b>Depende de quantas mensagens o seu número envia.</b> A partir de 01/10/2026 a Meta cobra cerca de <b>R$ 0,035</b> por mensagem enviada (respostas do agente, follow-up, avisos de pedido), na conta de WhatsApp Business da sua loja. Na nossa medição, o agente envia em média <b>4 a 5 mensagens por contato</b>.<br><br>Exemplos: 250 contatos/mês ≈ <b>R$ 40</b> · 600 contatos ≈ <b>R$ 95</b> · 1.000 contatos ≈ <b>R$ 155</b> · 1.200 contatos ≈ <b>R$ 185</b>.<br><br>Conversa aberta por um anúncio Click-to-WhatsApp é <b>grátis por 72 horas</b> (a Meta não cobra), então tráfego pago via anúncio reduz essa conta. O painel da Tyve mostra a prévia do mês, e a Tyve não cobra nada por mensagem."
+    ,faq_a15:"<b>Depende de quantas mensagens o seu número envia.</b> Desde 01/10/2026 a Meta cobra cerca de <b>R$ 0,035</b> por mensagem enviada (respostas do agente, follow-up, avisos de pedido), na conta de WhatsApp Business da sua loja. Na nossa medição, o agente envia em média <b>4 a 5 mensagens por contato</b>.<br><br>Exemplos: 250 contatos/mês ≈ <b>R$ 40</b> · 600 contatos ≈ <b>R$ 95</b> · 1.000 contatos ≈ <b>R$ 155</b> · 1.200 contatos ≈ <b>R$ 185</b>.<br><br>Conversa aberta por um anúncio Click-to-WhatsApp é <b>grátis por 72 horas</b> (a Meta não cobra), então tráfego pago via anúncio reduz essa conta. O painel da Tyve mostra a prévia do mês, e a Tyve não cobra nada por mensagem."
     ,faq_q17:"Como funciona a recuperação de carrinho e quanto custa? <span class=\"faq-icon\">+</span>"
     ,faq_a17:"<b>É um adicional de R$ 57 por mês</b>, para qualquer plano, na Shopify e na Nuvemshop. Cerca de 1 hora depois de um carrinho ser abandonado, o cliente recebe um lembrete no WhatsApp com o link para finalizar a compra; se ele responder, o agente continua a conversa.<br><br><b>Custo da Meta:</b> cada lembrete é uma mensagem de marketing, cobrada pela Meta na conta de WhatsApp da loja (cerca de <b>R$ 0,34</b> por envio), não pela Tyve. Exemplo: 100 carrinhos lembrados ≈ R$ 34.<br><br><b>Cuidados:</b> só enviamos para quem marcou que aceita receber comunicações no checkout, no máximo um lembrete por carrinho e um por cliente a cada 7 dias, entre 9h e 20h. Quem responder PARAR não recebe mais.<br><br><b>Como contratar:</b> se você já é cliente, contrate direto no seu painel, em Configurações, assim que o adicional estiver liberado para a sua loja. O pagamento é por fatura do Asaas e liga sozinho depois de pago. Se ainda não estiver liberado, fale com a gente."
     ,faq_q16:"O WhatsApp Business já tem IA grátis. Por que eu precisaria da Tyve? <span class=\"faq-icon\">+</span>"
@@ -826,9 +827,9 @@ var T = {
     ,faq_q12:"Does the Pix money go to my account? <span class=\"faq-icon\">+</span>"
     ,faq_a12:"Yes. On the Escala plan, Tyve generates the order Pix inside the conversation using your store's Asaas account, and the money goes straight to it. Tyve is not in the middle of the payment."
     ,faq_q14:"Does the automatic follow-up cost anything? <span class=\"faq-icon\">+</span>"
-    ,faq_a14:"<b>From Tyve, zero.</b> The follow-up is included in your plan and Tyve charges nothing extra for it.<br><br>What exists is <b>Meta's</b> fee: until Sep 30, 2026, messages inside the 24-hour window after your customer's last message are free, and only those sent outside it cost a few cents. <b>From Oct 1, 2026 Meta bills every message your number sends</b>, including the agent's replies and the follow-up: about <b>R$ 0.035 per message</b>.<br><br><b>That charge does not go through Tyve</b> — it goes straight from Meta to you, on the card registered in your store's WhatsApp Business account, the same one you connect at activation. Tyve does not resell messages, adds no margin, and shows a monthly preview of Meta's charge in the dashboard."
+    ,faq_a14:"<b>From Tyve, zero.</b> The follow-up is included in your plan and Tyve charges nothing extra for it.<br><br>What exists is <b>Meta's</b> fee: <b>since Oct 1, 2026 Meta bills every message your number sends</b>, including the agent's replies and the follow-up: about <b>R$ 0.035 per message</b>.<br><br><b>That charge does not go through Tyve</b> — it goes straight from Meta to you, on the card registered in your store's WhatsApp Business account, the same one you connect at activation. Tyve does not resell messages, adds no margin, and shows a monthly preview of Meta's charge in the dashboard."
     ,faq_q15:"How much will I pay Meta per month? <span class=\"faq-icon\">+</span>"
-    ,faq_a15:"<b>It depends on how many messages your number sends.</b> From Oct 1, 2026 Meta bills about <b>R$ 0.035</b> per message sent (agent replies, follow-up, order notices), on your store's WhatsApp Business account. In our measurements the agent sends <b>4 to 5 messages per contact</b> on average.<br><br>Examples: 250 contacts/month ≈ <b>R$ 40</b> · 600 contacts ≈ <b>R$ 95</b> · 1,000 contacts ≈ <b>R$ 155</b> · 1,200 contacts ≈ <b>R$ 185</b>.<br><br>A conversation opened from a Click-to-WhatsApp ad is <b>free for 72 hours</b> (Meta does not charge), so paid traffic through ads lowers this bill. The Tyve dashboard shows the month's preview, and Tyve charges nothing per message."
+    ,faq_a15:"<b>It depends on how many messages your number sends.</b> Since Oct 1, 2026 Meta bills about <b>R$ 0.035</b> per message sent (agent replies, follow-up, order notices), on your store's WhatsApp Business account. In our measurements the agent sends <b>4 to 5 messages per contact</b> on average.<br><br>Examples: 250 contacts/month ≈ <b>R$ 40</b> · 600 contacts ≈ <b>R$ 95</b> · 1,000 contacts ≈ <b>R$ 155</b> · 1,200 contacts ≈ <b>R$ 185</b>.<br><br>A conversation opened from a Click-to-WhatsApp ad is <b>free for 72 hours</b> (Meta does not charge), so paid traffic through ads lowers this bill. The Tyve dashboard shows the month's preview, and Tyve charges nothing per message."
     ,faq_q17:"How does cart recovery work and what does it cost? <span class=\"faq-icon\">+</span>"
     ,faq_a17:"<b>It is an add-on of $47 per month</b>, on any plan, for Shopify and Nuvemshop. About 1 hour after a cart is abandoned, the shopper gets a WhatsApp reminder with the link to finish the purchase; if they reply, the agent continues the conversation.<br><br><b>Meta cost:</b> each reminder is a marketing message, billed by Meta on the store's WhatsApp account (about <b>R$ 0.34</b> per send), not by Tyve. Example: 100 reminded carts ≈ R$ 34.<br><br><b>Safeguards:</b> we only send to people who ticked that they accept communications at checkout, at most one reminder per cart and one per customer every 7 days, between 9am and 8pm. Anyone who replies STOP (PARAR) gets no more.<br><br><b>How to sign up:</b> if you are already a customer, sign up directly in your dashboard under Settings once the add-on is released for your store. Payment is by Asaas invoice and it switches on by itself after payment. If it is not released yet, talk to us."
     ,faq_q16:"WhatsApp Business already has free AI. Why would I need Tyve? <span class=\"faq-icon\">+</span>"
@@ -1034,8 +1035,8 @@ function calcROI(){
 }
 rs.addEventListener('input', calcROI); rt.addEventListener('input', calcROI);
 var calcOv = document.getElementById('calc-ov');
-function openCalc(e){ if (e) e.preventDefault(); calcOv.classList.add('open'); calcOv.setAttribute('aria-hidden','false'); closeMenu(); }
-function closeCalc(){ calcOv.classList.remove('open'); calcOv.setAttribute('aria-hidden','true'); }
+function openCalc(e){ if (e) e.preventDefault(); document.body.style.overflow='hidden'; calcOv.classList.add('open'); calcOv.setAttribute('aria-hidden','false'); closeMenu(); }
+function closeCalc(){ document.body.style.overflow=''; calcOv.classList.remove('open'); calcOv.setAttribute('aria-hidden','true'); }
 document.querySelectorAll('.js-calc').forEach(function(a){ a.addEventListener('click', openCalc); });
 document.getElementById('calc-x').addEventListener('click', closeCalc);
 calcOv.addEventListener('click', function(e){ if (e.target === calcOv) closeCalc(); });
@@ -1062,6 +1063,11 @@ function setLang(lang){
   document.getElementById('ft-wa').href = WA + encodeURIComponent(L.wa_hi);
   document.querySelectorAll('[data-wa]').forEach(function(el){ el.href = WA + encodeURIComponent(L[el.getAttribute('data-wa')]); });
   renderPlans(); renderFAQ(); calcROI();
+  document.title = lang === 'en' ? 'Tyve | Support that resolves, 24/7 on your WhatsApp' : 'Tyve | Atendimento que resolve, 24h no seu WhatsApp';
+  var md = document.querySelector('meta[name=description]');
+  if (md) md.setAttribute('content', lang === 'en' ? 'A WhatsApp support agent that answers 24/7 with your store’s real data: orders, tracking, exchanges and questions. Works with Shopify and Nuvemshop. 5 business day free trial.' : 'Agente de atendimento no WhatsApp que responde 24h com os dados reais da sua loja: pedido, rastreio, troca e dúvida. Integra com Shopify e Nuvemshop. Teste grátis de 5 dias úteis.');
+  var wf = document.querySelector('.whatsapp-float'); if (wf) wf.href = WA + encodeURIComponent(L.wa_hi);
+  var dw = document.getElementById('demo-wa'); if (dw) dw.href = WA + encodeURIComponent(L.wa_demo);
 }
 document.querySelectorAll('.langs button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); }); });
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeCalc(); });
@@ -1086,8 +1092,8 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeC
       xb=document.getElementById("demo-x");
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
   function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>");}
-  function open(){ov.classList.add("open");ov.setAttribute("aria-hidden","false");}
-  function close(){ov.classList.remove("open");ov.setAttribute("aria-hidden","true");}
+  function open(){document.body.style.overflow="hidden";ov.classList.add("open");ov.setAttribute("aria-hidden","false");}
+  function close(){document.body.style.overflow="";ov.classList.remove("open");ov.setAttribute("aria-hidden","true");}
   function showChoose(){choose.style.display="block";chat.classList.remove("on");xb.style.color="#15211F";}
   function bubble(role,text,cls){var d=document.createElement("div");d.className="demo-b "+(role==="me"?"me":"bot")+(cls?(" "+cls):"");d.innerHTML=md(text);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
   function chips(){var wrap=document.createElement("div");wrap.className="demo-chips";CFG[demo].chips.forEach(function(c){var b=document.createElement("button");b.className="demo-chip";b.textContent=c;b.onclick=function(){wrap.remove();send(c);};wrap.appendChild(b);});msgs.appendChild(wrap);}
@@ -1120,6 +1126,10 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeC
   var h = location.hash;
   if (h === '#roi' || h === '#calculadora') openCalc();
   if (h === '#planos-servicos') { var b = document.querySelector('#segtg button[data-seg="serv"]'); if (b) b.click(); }
+  if (h && h !== '#roi' && h !== '#calculadora') {
+    var go = function(){ try { var el = document.querySelector(h); if (el) el.scrollIntoView({ block: 'start' }); } catch(e){} };
+    go(); window.addEventListener('load', function(){ setTimeout(go, 50); });
+  }
 })();
 /* botão flutuante do WhatsApp */
 (function(){ var w = document.querySelector('.whatsapp-float'); window.addEventListener('scroll', function(){ if (w) w.classList.toggle('visible', window.scrollY > 300); }); })();
