@@ -774,6 +774,14 @@
         <div id="pixBody" style="margin-top:14px"><span style="font-size:13px;color:var(--muted)">Carregando...</span></div>
       </div>
 
+      <!-- Conectar loja WooCommerce (09/12/2026, sessão WooCommerce): link de 1 clique pelo /wc-auth do próprio WooCommerce -->
+      <div class="card" id="wooCard" style="display:none">
+        <div class="sec-label" style="margin-bottom:12px">Sua loja</div>
+        <div class="card-title">Conectar sua loja WooCommerce</div>
+        <div class="card-sub">Com a loja conectada, o agente consulta os pedidos na hora para responder seus clientes no WhatsApp: status, rastreio e o que mais estiver no pedido. Você não instala nada e não precisa copiar chave nenhuma.</div>
+        <div id="wooBody" style="margin-top:14px"></div>
+      </div>
+
       <!-- Documentos conectados (Notion) — F3 16/09/2026 -->
       <div class="card" id="kbCard" style="display:none">
         <div class="sec-label" style="margin-bottom:12px">Base de conhecimento</div>
@@ -1907,6 +1915,7 @@ function renderConfig() {
   renderFAQ();
   loadKB();
   loadPix();
+  loadWoo();
 }
 
 // ── Mensagens que o negócio inicia (opt-in) ─────────────────
@@ -1989,6 +1998,42 @@ function renderProactive() {
 // ── Pix na conversa (chave Asaas) — 01/10/2026 ──
 const PIX_API = N8N + '/tyve-pix-key';
 let PIX = null;
+// (09/12/2026) WooCommerce: card de conexão. Aparece para loja já ligada ao Woo (reconectar) e para e-commerce ainda sem plataforma ligada.
+function loadWoo() {
+  const card = document.getElementById('wooCard'); if (!card) return;
+  const t = String(CONFIG.order_api_type || '').toLowerCase();
+  const ecom = String(CONFIG.order_lookup_enabled || '') === 'true' || String(CONFIG.exchange_enabled || '') === 'true';
+  // 'woocommerce' = cadastro do onboarding ainda sem conexão; 'woo' = conectada pelo link (o callback grava 'woo')
+  const show = t === 'woo' || t === 'woocommerce' || (!t && ecom);
+  card.style.display = show ? '' : 'none';
+  if (!show) return;
+  const linked = t === 'woo';
+  // a atualização automática do painel chama isto de novo: não apagar o que a pessoa está digitando
+  const prev = document.getElementById('wooStore'); const keep = prev ? prev.value : ''; const hadFocus = prev && document.activeElement === prev;
+  document.getElementById('wooBody').innerHTML =
+    (linked ? '<div style="font-size:13.5px;color:#15803d;margin-bottom:12px">✅ Sua loja WooCommerce está conectada. Se mudou o endereço da loja ou apagou a chave da Tyve no WooCommerce, conecte de novo abaixo.</div>' : '')
+    + '<div class="add-field" style="margin:0"><label>Endereço da sua loja</label><input type="url" id="wooStore" placeholder="https://www.minhaloja.com.br" autocomplete="url" /></div>'
+    + '<button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="wooConnect()">' + (linked ? 'Conectar de novo' : 'Conectar WooCommerce') + '</button>'
+    + '<ol style="font-size:12.5px;color:var(--muted);margin:12px 0 0 18px;line-height:1.6;padding:0">'
+    + '<li>Abre a tela da <strong>sua própria loja</strong>. Se pedir, entre com o seu usuário de administrador do WordPress.</li>'
+    + '<li>Clique em <strong>Aprovar</strong>. Pronto: você volta para uma página da Tyve dizendo que a loja está conectada.</li>'
+    + '<li>Precisa ser o endereço com <strong>https</strong>, e em WordPress, Configurações, Links permanentes, qualquer opção diferente de <strong>Simples</strong>.</li></ol>';
+  const inp = document.getElementById('wooStore'); if (inp && keep) { inp.value = keep; if (hadFocus) inp.focus(); }
+}
+function wooConnect() {
+  const inp = document.getElementById('wooStore');
+  let v = (inp && inp.value || '').trim();
+  if (!v) { toast('Digite o endereço da sua loja', false); return; }
+  // mesma regra do servidor (START_PREP do Token Exchange WooCommerce), para o erro aparecer aqui e não numa página de link inválido
+  v = v.replace(/^http:\/\//i, 'https://'); if (!/^https:\/\//i.test(v)) v = 'https://' + v;
+  const m = v.match(/^https:\/\/([a-z0-9.\-]+)(\/[^?#\s]*)?(?:[?#].*)?$/i);
+  const h = m ? m[1].toLowerCase().replace(/\.$/, '') : '';
+  if (!m || !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(h) || !/^[a-z][a-z0-9-]*$/.test(h.split('.').pop())
+      || /(^|\.)(localhost|local|internal|lan|intranet|home|corp|invalid|test|example|localtest\.me|nip\.io|sslip\.io|xip\.io)$/.test(h)) {
+    toast('Esse endereço não parece válido. Use o endereço da loja, como https://www.minhaloja.com.br', false); return;
+  }
+  window.open(N8N + '/woo-connect?store=' + encodeURIComponent(v) + '&t=' + encodeURIComponent(TOKEN), '_blank', 'noopener');
+}
 async function loadPix() {
   const card = document.getElementById('pixCard'); if (!card) return;
   const avail = String(CONFIG.pix_panel_enabled||'') === 'true' && String(CONFIG.plan||'').toLowerCase() === 'escala';
