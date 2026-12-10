@@ -955,7 +955,7 @@ function toast(msg, ok=true) {
   el.textContent = (ok ? '✓ ' : '✗ ') + msg;
   el.className = 'toast' + (ok ? '' : ' err') + ' show';
   clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('show'), 3200);
+  el._t = setTimeout(() => el.classList.remove('show'), Math.max(3200, String(msg).length * 70));   // (10/12) aviso longo fica tempo de ler
 }
 
 function postJSON(url, body) {
@@ -1512,8 +1512,10 @@ async function actExchange(id, action, btn) {
       toast(d.warning ? d.warning : ('Etiqueta gerada — código ' + (d.posting_code || '') + ' enviado ao cliente'), !d.warning);
       loadTrocas();
     }
+    // (10/12) aprovação com aviso (ex.: código de postagem não gerado automático): mostra o aviso em vez do 'aprovada' verde
+    else if (d.ok && d.warning) { toast(d.warning, false); loadTrocas(); }
     else if (d.ok) { toast(action === 'reject' ? 'Troca recusada' : (action === 'approvefree' ? 'Troca aprovada (devolução grátis)' : (action === 'resolve' ? 'Marcada como resolvida' : 'Troca aprovada'))); loadTrocas(); }
-    else { toast(d.error || 'Não foi possível concluir', false); loadTrocas(); }
+    else { toast(d.motivo || d.error || 'Não foi possível concluir', false); loadTrocas(); }
   } catch(e) { toast('Erro de conexão', false); if (btn) btn.disabled = false; }
 }
 

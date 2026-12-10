@@ -822,7 +822,7 @@
         </div>
         <div class="question" id="loja-url-wrap" style="display:none">
           <label class="q-label">Endereço da sua loja online</label>
-          <p class="q-hint">É por ele que montamos o link para conectar a sua loja ao agente (você recebe por e-mail). Pode ser o domínio próprio ou o endereço da Nuvemshop.</p>
+          <p class="q-hint">É por ele que montamos o link para conectar a sua loja ao agente (você recebe por e-mail). Pode ser o domínio próprio ou o endereço da Nuvemshop. No WooCommerce, use o endereço com https, como ele aparece no navegador.</p>
           <input type="text" name="loja_url" placeholder="Ex: minhaloja.com.br ou minhaloja.lojavirtualnuvem.com.br" inputmode="url" autocomplete="url" />
         </div>
         <div class="question">
@@ -1464,7 +1464,7 @@
       const w = document.getElementById('plataforma-outra-wrap');
       if (w) w.style.display = e.target.value === 'outra' ? 'block' : 'none';
       const lu = document.getElementById('loja-url-wrap');
-      if (lu) lu.style.display = e.target.value === 'nuvemshop' ? 'block' : 'none';
+      if (lu) lu.style.display = (e.target.value === 'nuvemshop' || e.target.value === 'woocommerce') ? 'block' : 'none';
       const ck = document.getElementById('checkout-wrap');
       if (ck) ck.style.display = e.target.value === 'shopify' ? 'block' : 'none';
     }
@@ -1764,6 +1764,7 @@
         // e-commerce-only
         plataforma:            fields.plataforma || '',
         plataforma_outra:      fields.plataforma_outra || '',
+        loja_url:              fields.plataforma === 'woocommerce' ? String(fields.loja_url || '').trim().slice(0, 300) : '',   // (10/12) WooCommerce: monta o link de conexão do e-mail. Nuvemshop segue sem enviar (o link genérico com state funciona; mudar é decisão da sessão Nuvemshop)
         checkout_provider:     fields.plataforma === 'shopify' ? (fields.checkout_provider || '') : '',
         nicho_categorias:      fields.nicho_categorias || '',
         catalogo_url:          fields.catalogo_url || '',
