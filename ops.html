@@ -260,6 +260,7 @@
           <div class="ai-box"><div class="ai-lbl">Últimos 7 dias</div><div class="ai-brl" id="aiWeekBrl">–</div><div class="ai-usd" id="aiWeekUsd">–</div></div>
           <div class="ai-box"><div class="ai-lbl">Mês</div><div class="ai-brl" id="aiMonthBrl">–</div><div class="ai-usd" id="aiMonthUsd">–</div></div>
           <div class="ai-box"><div class="ai-lbl">Dólar de hoje</div><div class="ai-brl" id="brlRate">–</div><div class="ai-usd">cada dia usa a cotação do próprio dia</div></div>
+          <div class="ai-box"><div class="ai-lbl">Saldo restante (OpenRouter)</div><div class="ai-brl" id="aiBalanceUsd">–</div><div class="ai-usd" id="aiBalanceNote">–</div></div>
         </div>
         <div class="bar-row"><span>Teto de referência do mês</span><span id="aiBudgetTxt">–</span></div>
         <div class="bar"><div class="bar-fill safe" id="aiBar"></div></div>
@@ -526,8 +527,9 @@ async function loadHealth(){
   else ch.push({t:'warn',m:'Sem registro do teste diário.'});
   const bd=H.backup_last, today=new Date().toISOString().slice(0,10), yest=new Date(Date.now()-864e5).toISOString().slice(0,10);
   ch.push(bd>=yest ? {t:'ok',m:'Backup do banco em dia (último: '+bd.slice(8,10)+'/'+bd.slice(5,7)+').'} : {t:'warn',m:'Backup do banco atrasado (último: '+(bd||'nenhum')+').'});
-  if(H.openrouter){ const b=H.openrouter.balance; ch.push(b<3 ? {t:'warn',m:'Saldo de IA na OpenRouter baixo: US$ '+b.toFixed(2)+'. A recarga automática deve cobrir, mas vale conferir.'} : {t:'ok',m:'Saldo de IA na OpenRouter: US$ '+b.toFixed(2)+' (gastos do mês não incluem recargas automáticas).'}); }
-  else ch.push({t:'warn',m:'Não foi possível ler o saldo da OpenRouter agora.'});
+  if(H.openrouter){ const b=H.openrouter.balance; ch.push(b<3 ? {t:'warn',m:'Saldo de IA na OpenRouter baixo: US$ '+b.toFixed(2)+'. A recarga automática deve cobrir, mas vale conferir.'} : {t:'ok',m:'Saldo de IA na OpenRouter: US$ '+b.toFixed(2)+' (gastos do mês não incluem recargas automáticas).'});
+    setText('aiBalanceUsd','US$ '+b.toFixed(2)); setText('aiBalanceNote', b<3 ? 'baixo, recarga automática deve cobrir' : 'recarga automática ativa'); }
+  else { ch.push({t:'warn',m:'Não foi possível ler o saldo da OpenRouter agora.'}); setText('aiBalanceUsd','–'); setText('aiBalanceNote','não disponível agora'); }
   if(H.meta){ const q=H.meta.quality; ch.push(q==='GREEN' ? {t:'ok',m:'Número na Meta: qualidade verde, limite de '+String(H.meta.tier||'').replace('TIER_','')+' conversas novas por dia.'} : {t:'warn',m:'Número na Meta com qualidade '+q+'. Limite: '+H.meta.tier+'.'}); }
   else ch.push({t:'warn',m:'Não foi possível ler a qualidade do número na Meta agora.'});
   if(H.anomalies24>0) ch.push({t:'warn',m:H.anomalies24+' anomalia(s) de erro detectadas nas últimas 24h.'});
